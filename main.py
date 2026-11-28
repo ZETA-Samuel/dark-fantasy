@@ -11,7 +11,7 @@ pygame.display.set_caption("ECLIPSE")
 
 clock = pygame.time.Clock()
 
-BACKGROUND = (18, 18, 18)
+BACKGROUND =  'pink'#(18, 18, 18)
 GROUND_COLOR = (55, 53, 58)
 PLATFORM_COLOR = (75,72,80)
 
@@ -41,13 +41,13 @@ while running:
                 player.jump()
 
     keys = pygame.key.get_pressed()
-    player.move(keys,dt)
+    player.move(keys)
     player.update(dt, platforms)
 
     screen.fill(BACKGROUND)
 
     for platform in platforms:
-        pygame.draw.rect(screen,GROUND_COLOR if platform.height > 30 else PLATFORM_COLOR, platform)
+        pygame.draw.rect(screen,GROUND_COLOR if platform.height > 30 else PLATFORM_COLOR, pygame.draw.rect(screen,(0,0,0),platform))
 
 
     player.draw(screen)

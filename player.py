@@ -4,13 +4,14 @@ class Player():
 
     def __init__(self,position):
         self.width,self.height = 32,48
+
         self.pos = pygame.Vector2(position)
         self.rect = pygame.Rect(position[0],position[1],self.width,self.height)
 
+        self.current_state = 1
+
         self.speed = 200
-
         self.velocity = pygame.Vector2(0,0)
-
         self.gravity = 1100
 
         self.grounded = False
@@ -19,42 +20,56 @@ class Player():
         self.jump_strength = 670
         self.collision_rect = self.rect.copy()
 
+        self.idle_frames = self.load_frames("assets/idle.png", 2)
+        self.flap_frames = self.load_frames("assets/flap.png", 6)
+
+        self.animation = self.idle_frames
+        self.frame_index = 0
+        self.animation_speed = 0.12
+        self.animation_timer = 0
+
+        self.image = self.animation[0]
+
+    def load_frames(self,path,frame_count):
+
+        sheet = pygame.image.load(path).convert_alpha()
+
+        frames = []
+
+        for i in range(frame_count):
+            frame = sheet.subsurface(i * 32,0,32,32)
+            frames.append(frame.copy())
+
+        return frames
+
+    def set_animation(self,animation):
+
+        if self.animation != animation:
+            self.animation = animation
+            self.frame_index = 0
+            self.animation_timer = 0
+
     def jump(self):
-        if self.grounded:
+        if self.grounded and self.current_state == 1:
             self.velocity.y = -self.jump_strength
             self.grounded = False
 
-    def move(self,keys,dt):
+        elif self.current_state == -1:
+            self.velocity.y = -self.jump_strength
+            self.grounded = True
+
+    def move(self,keys):
         self.velocity.x = 0
         if keys[pygame.K_a]:
             self.velocity.x -= self.speed 
+            self.facing = -1
 
         if keys[pygame.K_d]:
             self.velocity.x += self.speed
+            self.facing = 1
 
-    # def collision(self,platforms):
-    #     for platform in platforms:
- 
-    #         if self.collision_rect.colliderect(platform):
-    #             if self.velocity.y > 0:
-    #                 self.rect.bottom = platform.top 
-    #                 self.grounded = True
-    #             elif self.velocity.y < 0:
-    #                 self.rect.top = platform.bottom
-    #                 self.collision_rect = self.rect.x + 1
-
-    #             self.pos.y = self.rect.y
-    #             self.velocity.y = 0
-
-    #     for platform in platforms:
-    #         if self.collision_rect.colliderect(platform):
-    #             if self.velocity.x > 0:
-    #                 self.rect.right = platform.left 
-    #             elif self.velocity.x < 0:
-    #                 self.rect.left = platform.right
-
-    #             self.velocity.x = 0
-    #             self.pos.x = self.rect.x
+        if keys[pygame.K_q]:
+            self.current_state *= -1
 
     def update(self, dt, platforms):
 
@@ -89,11 +104,41 @@ class Player():
 
                 self.pos.y = self.collision_rect.y
                 self.velocity.y = 0
+
         self.rect.topleft = self.collision_rect.topleft
 
-    def draw(self,surface):
-        pygame.draw.rect(surface,'red',self.rect)
+        # selecting animation
+        if not self.grounded or self.velocity.x != 0:
+            self.set_animation(self.flap_frames)
+        else:
+            self.set_animation(self.idle_frames)
 
-        pygame.draw.rect(surface, "green", self.collision_rect, 1)
-        print(self.grounded, self.velocity.y)
+        # animate
+        self.animation_timer += dt
+
+        if self.animation_timer >= self.animation_speed:
+            self.animation_timer -= self.animation_speed
+
+            self.frame_index += 1
+            self.frame_index %= len(self.animation)
+
+        self.image = self.animation[self.frame_index]
+
+        print(f"state:{self.current_state}")
+
+    def draw(self,surface):
+
+        image = self.image 
+
+        if self.facing == -1:
+            image = pygame.transform.flip(image, True, False)
+
+        image = pygame.transform.scale(image,(48,64))
+
+        #align sprite with collision box
+        image_rect = image.get_rect(midbottom=self.rect.midbottom)
+        surface.blit(image, image_rect)
+        # pygame.draw.rect(surface,'red',self.rect)
+
+        # pygame.draw.rect(surface, "green", self.collision_rect, 1)
 
