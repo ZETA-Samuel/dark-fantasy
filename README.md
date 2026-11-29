@@ -6,7 +6,7 @@ version is packaged with Pygbag and published through GitHub Pages.
 Q: Is the game complete?
 Ans: I am afraid not, It is far from being finsihed. But I will be working on this next week as well so it should be interesting looking forward.
 
-## DEMO: 
+## DEMO: https://zeta-samuel.github.io/dark-fantasy/
 
 Note: I am not so satisfied with this week's work but it probabaly falls 'under bare minimum working code' so could be worse.
 
