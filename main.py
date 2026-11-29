@@ -13,49 +13,99 @@ pygame.display.set_caption("ECLIPSE")
 
 clock = pygame.time.Clock()
 
-BACKGROUND =  'pink'#(18, 18, 18)
 GROUND_COLOR = (55, 53, 58)
-PLATFORM_COLOR = (75,72,80)
+# PLATFORM_COLOR = (75,72,80)
+SHOW_HITBOXES = True
 
 # loading maps
 tmx_data = pytmx.load_pygame("assets/fantasy_map.tmx")
 scale = 3
 
+def load_polygons(layer):
+    polygons = []
+
+    for obj in layer:
+        points = getattr(obj, "points", None)
+
+        if points:
+            polygon = [(round(x * scale), round(y * scale)) for x, y in points]
+        else:
+            polygon = [
+                (round(obj.x * scale), round(obj.y * scale)),
+                (round((obj.x + obj.width) * scale), round(obj.y * scale)),
+                (round((obj.x + obj.width) * scale), round((obj.y + obj.height) * scale)),
+                (round(obj.x * scale), round((obj.y + obj.height) * scale))
+            ]
+
+        polygons.append(polygon)
+
+    return polygons
+
 # loading collision objects
-collision_polygons = []
-
-collision_layer = tmx_data.get_layer_by_name("collision")
-
-for obj in collision_layer:
-
-    points = getattr(obj, "points", None)
-
-    if points:
-        points = [
-            (round((obj.x + x) * scale),round((obj.y + y) * scale)) for x,y in points
-        ]
-
-    else:
-
-        points = [
-            (round(obj.x * scale), round(obj.y * scale)),
-            (round((obj.x + obj.width) * scale), round(obj.y * scale)),
-            (round((obj.x + obj.width) * scale), round((obj.y + obj.height) * scale)),
-            (round(obj.x * scale), round((obj.y + obj.height) * scale))
-        ]
-
-    collision_polygons.append(points)
-
-
+collision_polygons = load_polygons(tmx_data.get_layer_by_name("collision"))
+on_ground_polygons = load_polygons(tmx_data.get_layer_by_name("on_ground"))
 
 map_width = tmx_data.width * tmx_data.tilewidth * scale
 map_height = tmx_data.height * tmx_data.tileheight * scale
 
 map_surface = pygame.Surface((map_width, map_height), pygame.SRCALPHA)
 
-camera = Camera(width,height,map_width,map_height)
+camera = Camera(width, height, map_width, map_height)
 
-def draw_map(surface,tmx_data):
+
+
+# collision_layer = tmx_data.get_layer_by_name("collision")
+
+# for obj in collision_layer:
+
+#     points = getattr(obj, "points", None)
+
+#     if points:
+#         points = [
+#             (round((obj.x + x) * scale),round((obj.y + y) * scale)) for x,y in points
+#         ]
+
+#     else:
+
+#         points = [
+#             (round(obj.x * scale), round(obj.y * scale)),
+#             (round((obj.x + obj.width) * scale), round(obj.y * scale)),
+#             (round((obj.x + obj.width) * scale), round((obj.y + obj.height) * scale)),
+#             (round(obj.x * scale), round((obj.y + obj.height) * scale))
+#         ]
+
+#     collision_polygons.append(points)
+
+# on_ground_polygons = []
+
+# on_ground_layer = tmx_data.get_layer_by_name("on_ground")
+
+# for obj in on_ground_layer:
+#     points = getattr(obj, "points", None)
+
+#     if points:
+#         points = [
+#             (round((obj.x + x) * scale), round((obj.y+y) * scale)) for x,y in points
+#         ]
+
+#     else:
+#         points = [
+#             (round(obj.x * scale), round(obj.y* scale)), 
+#             (round((obj.x + obj.width)*scale), round(obj.y * scale)),
+#             (round((obj.x + obj.width) * scale), round((obj.y+obj.height)*scale)),
+#             (round(obj.x * scale), round((obj.y + obj.height) * scale))
+#         ]
+#     on_ground_polygons.append(points)
+
+
+# map_width = tmx_data.width * tmx_data.tilewidth * scale
+# map_height = tmx_data.height * tmx_data.tileheight * scale
+
+# map_surface = pygame.Surface((map_width, map_height), pygame.SRCALPHA)
+
+# camera = Camera(width,height,map_width,map_height)
+
+def draw_map(surface, tmx_data):
 
     for layer in tmx_data.visible_layers:
 
@@ -85,28 +135,33 @@ while running:
             if event.key == pygame.K_SPACE:
                 player.jump()
 
+            if event.key == pygame.K_q:
+                player.toggle_mode()
+
     keys = pygame.key.get_pressed()
     player.move(keys)
-    player.update(dt, collision_polygons)
+    player.update(dt, collision_polygons, on_ground_polygons)
     camera.update(player)
 
-    screen.fill(BACKGROUND)
+    screen.fill(GROUND_COLOR)
+    screen.blit(map_surface, (-camera.offset.x, -camera.offset.y))
 
-    draw_map(screen, tmx_data)
+
+    # draw_map(screen, tmx_data)
 
     # hit box
-    for polygon in collision_polygons:
-        screen_points = [
-            (round(x - camera.offset.x), round(y - camera.offset.y)) for x, y in polygon
-        ]
+    if SHOW_HITBOXES:
+        for polygon in collision_polygons:
+            screen_points = [
+                (round(x - camera.offset.x), round(y - camera.offset.y)) for x, y in polygon
+            ]
 
-        pygame.draw.polygon(screen, "red", screen_points, 2)
+            pygame.draw.polygon(screen, "red", screen_points, 2)
 
-    screen.blit(map_surface, -camera.offset)
     player.draw(screen,camera)
 
     pygame.display.flip()
-    pygame.display.update()
+    # pygame.display.update()
 
 pygame.quit()
 sys.exit()
