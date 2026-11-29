@@ -1,5 +1,6 @@
 import pygame
 import sys
+import pytmx
 from player import Player
 
 pygame.init()
@@ -14,6 +15,21 @@ clock = pygame.time.Clock()
 BACKGROUND =  'pink'#(18, 18, 18)
 GROUND_COLOR = (55, 53, 58)
 PLATFORM_COLOR = (75,72,80)
+
+# loading maps
+tmx_data = pytmx.load_pygame("assets/fantasy_map.tmx")
+
+def draw_map(surface,tmx_data):
+
+    scale = 3
+
+    for layer in tmx_data.visible_layers:
+
+        if isinstance(layer, pytmx.TiledTileLayer):
+
+            for x,y,image in layer.tiles():
+                image = pygame.transform.scale(image,(tmx_data.tilewidth * scale, tmx_data.tileheight * scale))
+                surface.blit(image,(x * tmx_data.tilewidth * scale,y * tmx_data.tileheight * scale))
 
 platforms = [
     pygame.Rect(0,540,1000,60),
@@ -42,12 +58,11 @@ while running:
 
     keys = pygame.key.get_pressed()
     player.move(keys)
-    player.update(dt, platforms)
+    player.update(dt, [])
 
     screen.fill(BACKGROUND)
 
-    for platform in platforms:
-        pygame.draw.rect(screen,GROUND_COLOR if platform.height > 30 else PLATFORM_COLOR, pygame.draw.rect(screen,(0,0,0),platform))
+    draw_map(screen, tmx_data)
 
 
     player.draw(screen)

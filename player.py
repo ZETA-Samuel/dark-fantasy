@@ -22,6 +22,10 @@ class Player():
 
         self.idle_frames = self.load_frames("assets/idle.png", 2)
         self.flap_frames = self.load_frames("assets/flap.png", 6)
+        self.ground_idle_frames = self.load_frames("assets/ground_idle.png", 2)
+        self.jump_frames = self.load_frames("assets/jump.png", 1)
+        self.fall_frames = self.load_frames("assets/fall.png", 1)
+        self.walk_frames = self.load_frames("assets/walk.png", 6)
 
         self.animation = self.idle_frames
         self.frame_index = 0
@@ -108,10 +112,20 @@ class Player():
         self.rect.topleft = self.collision_rect.topleft
 
         # selecting animation
-        if not self.grounded or self.velocity.x != 0:
-            self.set_animation(self.flap_frames)
-        else:
-            self.set_animation(self.idle_frames)
+        if self.current_state ==  1:
+            if self.grounded and self.velocity.x == 0:
+                self.set_animation(self.ground_idle_frames)
+            elif self.grounded and self.velocity.x != 0:
+                self.set_animation(self.walk_frames)
+            elif not self.grounded and self.velocity.y < 0:
+                self.set_animation(self.jump_frames)
+            elif not self.grounded and self.velocity.y > 0:
+                self.set_animation(self.fall_frames)
+        if self.current_state == -1:
+            if not self.grounded or self.velocity.x != 0:
+                self.set_animation(self.flap_frames)
+            else:
+                self.set_animation(self.idle_frames)
 
         # animate
         self.animation_timer += dt
@@ -133,7 +147,7 @@ class Player():
         if self.facing == -1:
             image = pygame.transform.flip(image, True, False)
 
-        image = pygame.transform.scale(image,(48,64))
+        image = pygame.transform.scale(image,(96,128))
 
         #align sprite with collision box
         image_rect = image.get_rect(midbottom=self.rect.midbottom)
