@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="25" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="1">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="25" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="68">
  <tileset firstgid="1" source="tiles_file.tsx"/>
  <layer id="1" name="background" width="25" height="50">
   <data encoding="csv">
@@ -163,4 +163,78 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
+ <objectgroup id="4" name="collision">
+  <object id="7" x="-0.25" y="785" width="159.75" height="14.25"/>
+  <object id="8" x="287.5" y="784" width="112.75" height="16"/>
+  <object id="9" x="288" y="736.25" width="112.25" height="15.5"/>
+  <object id="13" x="191.875" y="704.25" width="64.125" height="15.625"/>
+  <object id="14" x="191.818" y="704.273">
+   <polygon points="0,0 0,15.9091 -15.9091,-0.0909091"/>
+  </object>
+  <object id="16" x="256.182" y="704.545">
+   <polygon points="0,0 31.6364,31.5455 31.6364,46.9091 -0.454545,15.5455"/>
+  </object>
+  <object id="17" x="0.375" y="704.125">
+   <polygon points="0,0 63.375,-0.25 62.5,5.25 57.875,11.75 53.625,14.375 50.5,15.625 -0.5,15.875"/>
+  </object>
+  <object id="18" x="48.25" y="640.375">
+   <polygon points="0,0 15.375,-0.375 13,6.75 7.375,13 1.75,15.375 -0.5,15.375"/>
+  </object>
+  <object id="19" x="0" y="656" width="48" height="15.75"/>
+  <object id="20" x="143.875" y="560.25" width="64.125" height="15.875"/>
+  <object id="21" x="128.25" y="560.375">
+   <polygon points="0,0 15.5,-0.125 15.375,15.5 7.875,13.25 1.875,7.25"/>
+  </object>
+  <object id="22" x="208.25" y="560.75">
+   <polygon points="0,0 47.625,47.125 47.625,62.875 -0.625,15.375"/>
+  </object>
+  <object id="24" x="255.75" y="608" width="144.25" height="16.25"/>
+  <object id="25" x="319.75" y="576.25" width="80.25" height="15.75"/>
+  <object id="26" x="319.75" y="544.25" width="80.5" height="15.625"/>
+  <object id="27" x="319.875" y="512.25" width="80.5" height="15.5"/>
+  <object id="28" x="144" y="448" width="15.875" height="15.75"/>
+  <object id="29" x="192.125" y="448.25" width="16" height="16"/>
+  <object id="30" x="240.125" y="448.125" width="15.75" height="15.625"/>
+  <object id="31" x="96.125" y="448.25" width="15.875" height="15.625"/>
+  <object id="32" x="304" y="480.125">
+   <polygon points="0,0 15.625,0.125 15.5,14.5 8,13.125 3.75,10.125 1.375,6.25"/>
+  </object>
+  <object id="35" x="47.75" y="448.125" width="16.125" height="15.625"/>
+  <object id="36" x="0.125" y="448.125" width="15.625" height="16.25"/>
+  <object id="37" x="-0.125" y="416" width="32.125" height="15.875"/>
+  <object id="38" x="0.125" y="384.5" width="31.875" height="15.25"/>
+  <object id="39" x="0" y="352.25" width="47.875" height="15.5"/>
+  <object id="40" x="95.875" y="272.125" width="143.943" height="16.2386"/>
+  <object id="41" x="271.818" y="320.182" width="32.1818" height="15.8182"/>
+  <object id="42" x="335.818" y="272" width="64.1818" height="16.1818"/>
+  <object id="43" x="352.182" y="224.182" width="47.8182" height="15.8182"/>
+  <object id="44" x="368.182" y="208.182" width="31.6364" height="15.6364"/>
+  <object id="45" x="384.182" y="192.545" width="15.8182" height="15.2727"/>
+  <object id="46" x="351.818" y="192.364" width="16" height="15.2727"/>
+  <object id="47" x="368" y="176.375" width="15.75" height="15.5"/>
+  <object id="48" x="384.125" y="160.25" width="15.625" height="15.625"/>
+  <object id="49" x="368.125" y="144.375" width="15.625" height="15.375"/>
+  <object id="50" x="352" y="160.125" width="15.75" height="15.625"/>
+  <object id="51" x="384.125" y="128.25" width="15.75" height="15.5"/>
+  <object id="52" x="351.875" y="128.625" width="15.875" height="15.125"/>
+  <object id="53" x="368" y="112" width="16.125" height="15.75"/>
+  <object id="54" x="383.875" y="96.125" width="16.125" height="15.875"/>
+  <object id="55" x="255.75" y="80" width="48.375" height="16"/>
+  <object id="56" x="271.875" y="160.125" width="32.125" height="16.25"/>
+  <object id="57" x="276.125" y="176.25" width="7.75" height="31.625"/>
+  <object id="58" x="143.875" y="80.125" width="47.875" height="16"/>
+  <object id="59" x="31.625" y="80.125" width="48.25" height="16"/>
+  <object id="60" x="131.625" y="495.875" width="8.125" height="47.875"/>
+  <object id="61" x="163.75" y="575.875" width="8.25" height="47.875"/>
+  <object id="62" x="15.9091" y="448.182">
+   <polygon points="0,0 15.7273,-0.181818 13.7273,7.54545 7.90909,13.0909 2.81818,15.5455 0,15.8182"/>
+  </object>
+  <object id="64" x="95.7273" y="272.273">
+   <polygon points="0,0 -63.9091,63.5455 -47.2727,63.6364 0,16.0909"/>
+  </object>
+  <object id="65" x="336.125" y="112.625">
+   <polygon points="0,0 15.5,15.25 15.625,-0.5"/>
+  </object>
+  <object id="66" x="291.909" y="240" width="8.09091" height="63.9091"/>
+ </objectgroup>
 </map>
