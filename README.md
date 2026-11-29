@@ -42,9 +42,8 @@ starts. The first browser launch may take a little while to load the runtime.
 ## Publish with GitHub Pages
 
 Push to the `main` branch and the workflow in `.github/workflows/pages.yml`
-will build and deploy the game. In the repository settings, set **Pages >
-Build and deployment > Source** to **GitHub Actions**. The resulting Pages URL
-will be shown in the workflow deployment.
+will build and deploy the game. The workflow configures GitHub Pages for
+Actions deployment, and the resulting Pages URL will be shown in the workflow.
 
 PyTMX 3.32 is included in the repository under `pytmx/` because Pygbag's
 browser package catalog does not provide it. Its LGPL license is included in
